@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050608" />
+  <meta name="description" content="An interactive living ASCII portrait." />
+  <title>Living ASCII Portrait</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="wallpaper" role="img" aria-label="Animated living ASCII portrait"></canvas>
+  <h1 class="signature" aria-label="Thanuuu">
+    <canvas id="signature-art" class="signature__art" aria-hidden="true">Thanuuu</canvas>
+    <span class="signature__rule" aria-hidden="true"></span>
+  </h1>
+
+  <header class="brand" aria-label="Artwork title">
+    <span class="brand__mark" aria-hidden="true"></span>
+    <span>Living Portrait</span>
+  </header>
+
+  <div class="status-pill" id="status" aria-live="polite">
+    <span class="status-pill__dot" aria-hidden="true"></span>
+    <span id="status-text">Preparing</span>
+  </div>
+
+  <nav class="controls" aria-label="Portrait controls">
+    <button id="play-toggle" class="control-button" type="button" aria-label="Pause animation" aria-pressed="false">
+      <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>
+    </button>
+    <button id="replay" class="control-button" type="button" aria-label="Replay animation">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 1-2.34-5.66L20 7.68M20 3v4.68h-4.68"/></svg>
+    </button>
+    <button id="fullscreen" class="control-button" type="button" aria-label="Enter fullscreen">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+    </button>
+  </nav>
+
+  <div class="zoom-controls" role="group" aria-label="Portrait zoom controls">
+    <button id="zoom-out" class="zoom-button" type="button" aria-label="Zoom out">-</button>
+    <button id="zoom-reset" class="zoom-button zoom-button--value" type="button" aria-label="Reset zoom to 100 percent">100%</button>
+    <button id="zoom-in" class="zoom-button" type="button" aria-label="Zoom in">+</button>
+  </div>
+
+  <p class="interaction-hint" id="interaction-hint">Move gently across the portrait</p>
+
+  <script src="portrait-data.js"></script>
+  <script src="wallpaper.js"></script>
+</body>
+</html>

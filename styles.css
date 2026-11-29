@@ -1,0 +1,325 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050608;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#wallpaper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  background: #050608;
+}
+
+.signature {
+  position: fixed;
+  z-index: 9;
+  top: clamp(24px, 5vh, 52px);
+  left: clamp(18px, 2.2vw, 32px);
+  width: clamp(220px, 24vw, 310px);
+  pointer-events: none;
+  animation: signature-glow 5.6s ease-in-out infinite;
+}
+
+.signature__art {
+  display: block;
+  width: 100%;
+  height: clamp(54px, 6vw, 72px);
+}
+
+.signature__rule {
+  display: block;
+  width: 52px;
+  height: 1px;
+  margin-top: 7px;
+  background: linear-gradient(90deg, rgba(220, 232, 244, 0.72), transparent);
+}
+
+@keyframes signature-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 7px rgba(220, 232, 244, 0.12));
+  }
+  50% {
+    filter: drop-shadow(0 0 13px rgba(220, 232, 244, 0.24));
+  }
+}
+
+.brand,
+.status-pill,
+.controls,
+.interaction-hint {
+  position: fixed;
+  z-index: 10;
+  color: rgba(246, 248, 250, 0.82);
+  font-family: Inter, "Segoe UI", sans-serif;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.brand {
+  display: none;
+  top: 24px;
+  left: 28px;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.brand__mark {
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(235, 241, 247, 0.9);
+  transform: rotate(45deg);
+  box-shadow: 0 0 14px rgba(210, 224, 236, 0.36);
+}
+
+.status-pill {
+  top: 20px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  background: rgba(10, 12, 15, 0.66);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(14px);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-pill__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #dcecff;
+  box-shadow: 0 0 10px rgba(220, 236, 255, 0.8);
+}
+
+.controls {
+  right: 28px;
+  bottom: 26px;
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  background: rgba(10, 12, 15, 0.72);
+  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px);
+}
+
+.zoom-controls {
+  position: fixed;
+  z-index: 10;
+  right: 28px;
+  bottom: 84px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  color: rgba(246, 248, 250, 0.88);
+  background: rgba(10, 12, 15, 0.72);
+  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.zoom-button {
+  min-width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.zoom-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+}
+
+.zoom-button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.zoom-button:focus-visible {
+  outline: 2px solid rgba(220, 236, 255, 0.9);
+  outline-offset: 2px;
+}
+
+.zoom-button:disabled {
+  color: rgba(246, 248, 250, 0.34);
+  cursor: default;
+}
+
+.zoom-button--value {
+  min-width: 54px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.control-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: rgba(246, 248, 250, 0.88);
+  background: transparent;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.control-button:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+}
+
+.control-button:active {
+  transform: scale(0.94);
+}
+
+.control-button:focus-visible {
+  outline: 2px solid rgba(220, 236, 255, 0.9);
+  outline-offset: 3px;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-play {
+  display: none;
+  fill: currentColor;
+  stroke: none;
+}
+
+.control-button.is-paused .icon-pause {
+  display: none;
+}
+
+.control-button.is-paused .icon-play {
+  display: block;
+}
+
+.interaction-hint {
+  display: none;
+  left: 28px;
+  bottom: 32px;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  opacity: 0.42;
+}
+
+@media (max-width: 640px) {
+  .signature {
+    top: 20px;
+    left: 18px;
+    width: clamp(164px, 54vw, 220px);
+    transform: none;
+  }
+
+  .signature__art {
+    height: clamp(46px, 7vh, 58px);
+  }
+
+  .signature__rule {
+    width: 34px;
+  }
+
+  .brand {
+    top: 18px;
+    left: 18px;
+  }
+
+  .status-pill {
+    top: 14px;
+    right: 14px;
+  }
+
+  .controls {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .zoom-controls {
+    right: 14px;
+    bottom: 72px;
+  }
+
+  .control-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .interaction-hint {
+    display: none;
+  }
+}
+
+@media (max-height: 480px) {
+  .brand,
+  .interaction-hint {
+    display: none;
+  }
+  .status-pill {
+    top: 12px;
+  }
+  .controls {
+    bottom: 12px;
+  }
+  .zoom-controls {
+    bottom: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand,
+  .status-pill,
+  .controls,
+  .interaction-hint,
+  .control-button {
+    transition: none;
+  }
+  .zoom-button {
+    transition: none;
+  }
+  .signature {
+    animation: none;
+  }
+}
